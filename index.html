@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Love ❤️</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=playfair-display@700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #1a061a;
+      --pink: #ff3b8d;
+      --light-pink: #ff8fc1;
+      --glass: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.25);
+    }
+
+    body {
+      font-family: 'Satoshi', sans-serif;
+      background: radial-gradient(circle at top, #3a0f3a, var(--bg));
+      color: #ffe6f2;
+      overflow: hidden;
+    }
+
+    .step {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      max-width: 820px;
+      height: fit-content;
+      padding: 2.5rem;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      transition: all 0.7s ease;
+    }
+
+    .step.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: all;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, var(--light-pink), var(--pink));
+      padding: 0.9rem 2.8rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      color: white;
+      box-shadow: 0 0 35px rgba(255, 59, 141, 0.6);
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(90deg, #ffd1e8, #ff8fc1, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .polaroid {
+      background: linear-gradient(to bottom right, #fff0f7, #ffe1ee);
+      padding: 1.2rem;
+      border-radius: 1rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .polaroid img {
+      border-radius: 0.75rem;
+    }
+
+    .final-text {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+      font-size: 2.8rem;
+      color: var(--light-pink);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .final-text.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="w-screen h-screen flex items-center justify-center relative">
+
+    <!-- STEP 1 -->
+    <section id="step1" class="step active">
+      <div class="text-7xl mb-6">❤️</div>
+      <h1 class="text-5xl font-bold title mb-4">Hey My Love</h1>
+      <p class="mb-8 text-lg text-pink-200">Every heartbeat of mine chooses you.</p>
+      <button class="btn" onclick="nextStep()">Open My Heart</button>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step2" class="step">
+      <h2 class="text-5xl font-bold title mb-6">You Are My Favourite Person 💖</h2>
+      <p class="mb-8 text-pink-200">Your smile is my safe place, your voice my peace.</p>
+      <button class="btn" onclick="nextStep()">See Why</button>
+    </section>
+
+    <!-- STEP 3 (PHOTO) -->
+    <section id="step3" class="step">
+      <h2 class="text-5xl font-bold title mb-6">My Favourite View 😍</h2>
+
+      <!-- 👉 GIRL PHOTO YAHAN ADD KARO -->
+      <!-- girl.jpg ko isi HTML file ke folder me rakho -->
+      <div class="polaroid mb-6">
+        <img src="girl.jpg" alt="My Love" class="w-full h-80 object-cover" />
+        <p class="text-center mt-4 font-semibold text-pink-700 italic">The girl who owns my heart</p>
+      </div>
+
+      <button class="btn" onclick="nextStep()">One Last Question</button>
+    </section>
+
+    <!-- STEP 4 (PROPOSAL) -->
+    <section id="step4" class="step">
+      <h2 class="text-5xl font-bold title mb-4">I Have Something To Ask 💍</h2>
+      <p class="mb-6 text-pink-200">I don’t want a perfect story, I just want you.</p>
+
+      <p id="finalText" class="final-text">Will You Be Mine Forever? ❤️</p>
+
+      <button class="btn mt-6" onclick="celebrate()">Say Yes 🎉</button>
+    </section>
+
+  </main>
+
+  <script>
+    let step = 1;
+
+    function nextStep() {
+      document.getElementById(`step${step}`).classList.remove('active');
+      step++;
+      document.getElementById(`step${step}`).classList.add('active');
+    }
+
+    function celebrate() {
+      document.getElementById('finalText').classList.add('show');
+      confetti({
+        particleCount: 250,
+        spread: 360,
+        origin: { y: 0.6 }
+      });
+    }
+  </script>
+
+</body>
+</html>
